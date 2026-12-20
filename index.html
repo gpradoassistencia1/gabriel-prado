@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Prado — Elétrica, Hidráulica, Interfone, Portaria e Automação</title>
+<meta name="description" content="Gabriel Prado — elétrica residencial, predial e industrial, hidráulica, interfone, portaria eletrônica, central telefônica, automação e portões de garagem.">
+<style>
+  :root{
+    --bg-1:#f1f5f6;
+    --bg-2:#dde7e9;
+    --ink:#1b2b2e;
+    --ink-soft:#4c6064;
+    --line:rgba(27,43,46,.10);
+    --glass:rgba(255,255,255,.55);
+    --accent:#4f8d8a;
+    --accent-2:#c99a3d;
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 600px at 12% -10%, #f7fbfb 0%, transparent 60%),
+      radial-gradient(800px 700px at 100% 0%, #dbe8e7 0%, transparent 55%),
+      radial-gradient(700px 700px at 50% 120%, #e5edef 0%, transparent 60%),
+      linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    background-attachment:fixed;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-20vmax;
+    background:
+      radial-gradient(closest-side, rgba(79,141,138,.18), transparent 70%) 20% 30%/45vmax 45vmax no-repeat,
+      radial-gradient(closest-side, rgba(201,154,61,.12), transparent 70%) 80% 60%/50vmax 50vmax no-repeat;
+    filter:blur(20px);
+    animation:drift 26s ease-in-out infinite alternate;
+    pointer-events:none;
+    z-index:0;
+  }
+  @keyframes drift{
+    from{transform:translate3d(-2%,-1%,0) scale(1)}
+    to{transform:translate3d(2%,2%,0) scale(1.05)}
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 22px}
+
+  header{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    background:linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.28));
+    border-bottom:1px solid var(--line);
+  }
+  header .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:18px;height:70px;
+  }
+  .logo{
+    font-weight:600;letter-spacing:.12em;font-size:.8rem;
+    text-transform:uppercase;color:var(--ink-soft);
+    display:flex;align-items:center;gap:10px;
+  }
+  .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 5px rgba(79,141,138,.18);
+  }
+  nav{display:flex;gap:22px}
+  nav a{
+    color:var(--ink-soft);text-decoration:none;font-size:.9rem;
+    padding:6px 2px;border-bottom:1px solid transparent;
+    transition:color .25s ease, border-color .25s ease;
+  }
+  nav a:hover{color:var(--ink);border-color:var(--accent)}
+
+  .hero{padding:92px 0 66px;text-align:center}
+  .hero h1{
+    margin:0 0 18px;
+    font-size:clamp(2rem,5.4vw,3.35rem);
+    font-weight:300;letter-spacing:-.02em;line-height:1.15;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:0 auto;max-width:640px;font-size:1.05rem;color:var(--ink-soft)}
+
+  .selos{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;
+  }
+  .selo{
+    font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--ink-soft);
+    padding:7px 16px;border-radius:999px;
+    background:rgba(255,255,255,.5);
+    border:1px solid rgba(255,255,255,.8);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+
+  .cta{
+    display:inline-block;margin-top:32px;
+    padding:13px 30px;border-radius:999px;
+    text-decoration:none;font-size:.95rem;color:#fff;
+    background:linear-gradient(135deg,#5f9a95,#427a76);
+    box-shadow:0 10px 26px -12px rgba(66,122,118,.85);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(66,122,118,.9)}
+
+  .cards{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;padding:12px 0 70px;
+  }
+  .card{
+    padding:28px 26px;border-radius:var(--radius);
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,.75);
+    backdrop-filter:blur(16px) saturate(150%);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    box-shadow:0 22px 44px -28px rgba(27,43,46,.45);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 30px 56px -30px rgba(27,43,46,.5);
+  }
+  .card h3{margin:0 0 10px;font-size:1.02rem;font-weight:600;letter-spacing:.01em}
+  .card p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+  .icon{
+    width:40px;height:40px;border-radius:12px;margin-bottom:16px;
+    display:grid;place-items:center;
+    background:rgba(79,141,138,.14);color:var(--accent);
+    font-size:1.1rem;
+  }
+
+  section{padding:20px 0 76px}
+  section h2{
+    font-weight:300;font-size:clamp(1.4rem,3vw,2rem);
+    letter-spacing:-.01em;margin:0 0 14px;
+  }
+  section > .wrap > p{color:var(--ink-soft);max-width:660px;margin:0 0 28px}
+
+  .servicos{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;
+  }
+  .servico{
+    padding:26px 24px;border-radius:var(--radius);
+    background:rgba(255,255,255,.46);
+    border:1px solid rgba(255,255,255,.75);
+    backdrop-filter:blur(16px) saturate(150%);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    box-shadow:0 22px 44px -28px rgba(27,43,46,.4);
+  }
+  .servico h3{margin:0 0 8px;font-size:1rem;font-weight:600}
+  .servico p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+  .servico ul{margin:14px 0 0;padding-left:18px;font-size:.9rem;color:var(--ink-soft)}
+  .servico li{margin-bottom:5px}
+
+  .panel{
+    padding:34px;border-radius:var(--radius);
+    background:rgba(255,255,255,.42);
+    border:1px solid rgba(255,255,255,.7);
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:0 24px 50px -32px rgba(27,43,46,.45);
+    display:grid;grid-template-columns:1fr 1fr;gap:26px;
+  }
+  .panel p{margin:0;color:var(--ink-soft);font-size:.95rem}
+  .panel .big{font-size:1.6rem;font-weight:300;color:var(--ink);margin:0 0 6px}
+
+  .contato{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;
+  }
+  .contato .item{
+    padding:22px 24px;border-radius:var(--radius);
+    background:rgba(255,255,255,.46);
+    border:1px solid rgba(255,255,255,.75);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+  }
+  .contato .item span{
+    display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--ink-soft);margin-bottom:6px;
+  }
+  .contato .item a,.contato .item strong{
+    color:var(--ink);text-decoration:none;font-size:1.02rem;font-weight:600;
+  }
+  .contato .item a:hover{color:var(--accent)}
+
+  .galeria{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:20px;
+    padding:4px 0 10px;align-items:stretch;
+  }
+  .foto{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    border:1px solid rgba(255,255,255,.75);
+    box-shadow:0 26px 54px -32px rgba(27,43,46,.55);
+    background:rgba(255,255,255,.35);
+  }
+  .foto img{
+    display:block;width:100%;height:100%;
+    object-fit:cover;aspect-ratio:4/3;
+  }
+  .foto figcaption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:34px 22px 16px;
+    font-size:.86rem;color:#fff;letter-spacing:.01em;
+    background:linear-gradient(180deg,transparent,rgba(18,32,34,.78));
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:30px 0 40px;text-align:center;
+    color:var(--ink-soft);font-size:.85rem;
+  }
+
+  @media (max-width:720px){
+    nav{gap:14px}
+    nav a{font-size:.82rem}
+    .hero{padding:60px 0 48px}
+    .panel,.contato{grid-template-columns:1fr}
+    .galeria{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>Gabriel Prado</div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a href="https://part-graphic-associations-find.trycloudflare.com/cliente.html" target="_blank" rel="noopener">Área do cliente</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="hero">
+    <div class="wrap">
+      <h1>Elétrica, hidráulica, automação e <em>informática</em></h1>
+      <p>Instalações, manutenção e adequação para casa, prédio e indústria — do ponto de luz ao portão de garagem, com norma, cuidado e acabamento.</p>
+      <div class="selos">
+        <span class="selo">Elétrica</span>
+        <span class="selo">Hidráulica</span>
+        <span class="selo">Interfone e Portaria</span>
+        <span class="selo">Automação</span>
+        <span class="selo">Portões e Portas</span>
+        <span class="selo">Informática</span>
+      </div>
+      <a class="cta" href="#contato">Solicitar orçamento</a>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <h2>O que fazemos</h2>
+      <p>Do reparo pontual ao projeto completo, com foco em segurança e conformidade.</p>
+      <div class="servicos">
+        <article class="servico">
+          <h3>Residencial</h3>
+          <p>Casas e apartamentos, do ponto novo à reforma completa.</p>
+          <ul>
+            <li>Instalação e troca de pontos de luz e tomadas</li>
+            <li>Quadros de distribuição e disjuntores</li>
+            <li>Iluminação e automação básica</li>
+            <li>Chuveiro, ar-condicionado e circuitos dedicados</li>
+          </ul>
+        </article>
+        <article class="servico">
+          <h3>Predial</h3>
+          <p>Condomínios, prédios comerciais e áreas comuns.</p>
+          <ul>
+            <li>Manutenção de quadros e alimentadores</li>
+            <li>Iluminação de áreas comuns e emergência</li>
+            <li>Portaria, interfone e CFTV</li>
+            <li>Laudos e adequação à norma</li>
+          </ul>
+        </article>
+        <article class="servico">
+          <h3>Industrial</h3>
+          <p>Galpões, oficinas e linhas de produção.</p>
+          <ul>
+            <li>Comandos, motores e partidas</li>
+            <li>Painéis elétricos e comando</li>
+            <li>Correção de fator de potência</li>
+            <li>Manutenção preventiva e corretiva</li>
+          </ul>
+        </article>
+        <article class="servico">
+          <h3>Hidráulica</h3>
+          <p>Água, esgoto e instalações de banheiro, cozinha e área de serviço.</p>
+          <ul>
+            <li>Instalação e troca de tubulações e registros</li>
+            <li>Caixa d'água, bomba e pressurizador</li>
+            <li>Reparo de vazamentos e troca de louças</li>
+            <li>Manutenção de redes prediais</li>
+          </ul>
+        </article>
+        <article class="servico">
+          <h3>Interfone e Portaria</h3>
+          <p>Comunicação e controle de acesso para prédios e condomínios.</p>
+          <ul>
+            <li>Interfone e porteiro eletrônico</li>
+            <li>Portaria eletrônica e controle de acesso</li>
+            <li>Central telefônica e ramais</li>
+            <li>CFTV e cabeamento estruturado</li>
+          </ul>
+        </article>
+        <article class="servico">
+          <h3>Automação e Portões</h3>
+          <p>Movimento e acesso com segurança e praticidade.</p>
+          <ul>
+            <li>Instalação e troca de motor de portão</li>
+            <li>Portões de garagem e portas automáticas</li>
+            <li>Controles, fotocélulas e sensores</li>
+            <li>Automação residencial e predial</li>
+          </ul>
+        </article>
+        <article class="servico">
+          <h3>Informática</h3>
+          <p>Computadores e notebooks, do hardware ao sistema.</p>
+          <ul>
+            <li>Formatação e instalação de sistema operacional</li>
+            <li>Limpeza interna e troca de pasta térmica</li>
+            <li>Upgrade de memória, SSD e HD</li>
+            <li>Manutenção e diagnóstico de hardware</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="obras">
+    <div class="wrap">
+      <h2>Obras e serviços</h2>
+      <p>Um pouco do que já saiu das nossas mãos: automação de portão e instalação de porta de enrolar.</p>
+      <div class="galeria">
+        <figure class="foto">
+          <img src="img/portao-eletronico.jpg" alt="Portão deslizante automatizado com motor instalado na entrada de uma residência" loading="lazy">
+          <figcaption>Portão deslizante automatizado — motor e trilho instalados</figcaption>
+        </figure>
+        <figure class="foto">
+          <img src="img/porta-de-enrolar.jpg" alt="Porta de enrolar metálica com motor de acionamento instalado na parede" loading="lazy">
+          <figcaption>Porta de enrolar — motor e acionamento instalados</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap">
+      <h2>Sobre</h2>
+      <p>Serviço técnico com responsabilidade: cada instalação é executada e conferida antes de ser entregue — em elétrica, hidráulica, comunicação e automação.</p>
+      <div class="panel">
+        <div>
+          <p class="big">Segurança</p>
+          <p>Trabalho de acordo com a NBR 5410, com dimensionamento correto de condutores e proteções.</p>
+        </div>
+        <div>
+          <p class="big">Organização</p>
+          <p>Prazo combinado, limpeza no local e explicação do que foi feito antes de fechar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <h2>Contato</h2>
+      <p>Atendimento personalizado via WhatsApp e e-mail. Orçamentos devem ser combinados exclusivamente via WhatsApp.</p>
+      <div class="contato">
+        <div class="item">
+          <span>WhatsApp / Telefone</span>
+          <a href="https://wa.me/5551997661576">(51) 99766-1576</a>
+        </div>
+        <div class="item">
+          <span>E-mail</span>
+          <a href="mailto:gabrielbranco3531a@gmail.com">gabrielbranco3531a@gmail.com</a>
+        </div>
+        <div class="item">
+          <span>Área de atendimento</span>
+          <strong>Porto Alegre, região metropolitana e litoral gaúcho</strong>
+        </div>
+        <div class="item">
+          <span>Horário</span>
+          <strong>Segunda a sábado — 8h às 18h</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Gabriel Prado — Elétrica, Hidráulica, Interfone, Portaria, Automação e Informática</div>
+</footer>
+
+</body>
+</html>
